@@ -1,9 +1,5 @@
 import Contentstack, { Region } from "@contentstack/delivery-sdk";
 
-/**
- * Initialisation du SDK Contentstack — côté serveur uniquement.
- * Les tokens ne sont jamais exposés côté client.
- */
 
 const REGION_MAP: Record<string, Region> = {
   US: Region.US,
@@ -26,7 +22,7 @@ const stack = Contentstack.stack({
   apiKey: process.env.CONTENTSTACK_API_KEY!,
   deliveryToken: process.env.CONTENTSTACK_DELIVERY_TOKEN!,
   environment: process.env.CONTENTSTACK_ENVIRONMENT!,
-  branch: process.env.CONTENTSTACK_BRANCH ?? "main",
+  branch: process.env.CONTENTSTACK_BRANCH ,
   region: getRegion(),
   live_preview: isLivePreview
     ? {

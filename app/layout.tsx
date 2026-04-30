@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
 import { LivePreviewInitializer } from "@/components/LivePreviewInitializer";
+import { AsideLayerProvider } from "@/components/AsideLayer";
 
 export const metadata: Metadata = {
   title: "PFE — Contentstack + Next.js",
@@ -17,7 +18,9 @@ export default function RootLayout({
       <body>
         {/* Initialisation Live Preview côté client */}
         <LivePreviewInitializer />
-        {children}
+        <AsideLayerProvider>
+          {children}
+        </AsideLayerProvider>
       </body>
     </html>
   );

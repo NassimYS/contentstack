@@ -1,19 +1,27 @@
 import type { Page, MappedBlock } from "@/types/page";
-import { ExampleBlock } from "@/components/blocks/ExampleBlock";
+import { BentoBlock } from "@/components/blocks/BentoBlock";
+import { CategoriesBlock } from "@/components/blocks/CategoriesBlock";
+import { HeroBannerBlock } from "@/components/blocks/HeroBannerBlock";
+import { BanniereBlock } from "@/components/blocks/BanniereBlock";
+import { UniversBlock } from "@/components/blocks/UniversBlock";
+import { SelectionBlock } from "@/components/blocks/SelectionBlock";
 
 /**
- * Dispatch les blocs modulaires vers le composant React correspondant.
- * Ajouter un case par type de bloc créé dans Contentstack.
+ * Registre des composants blocs.
+ * La clé = _content_type_uid retourné par Contentstack.
  */
-
-/** Registre des composants blocs — ajouter ici chaque nouveau bloc */
 const BLOCK_COMPONENTS: Record<
   string,
   React.ComponentType<{ block: MappedBlock }>
 > = {
-  example_block: ExampleBlock,
-  // Ajouter ici les futurs blocs :
-  
+  bento_3: BentoBlock,
+  bento_5: BentoBlock,
+  bento_7: BentoBlock,
+  categories: CategoriesBlock,
+  hero_banner: HeroBannerBlock,
+  banniere: BanniereBlock,
+  univers: UniversBlock,
+  selection: SelectionBlock,
 };
 
 interface PageRendererProps {
