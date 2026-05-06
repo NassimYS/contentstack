@@ -15,15 +15,9 @@ export async function POST(request: Request) {
 
     if (url) {
       revalidatePath(url);
-      console.log(
-        `[Live Preview] Revalidation url="${url}", content_type=${contentType}`
-      );
     } else {
       // Fallback : revalider tout le site si pas d'URL
       revalidatePath("/", "layout");
-      console.log(
-        `[Live Preview] Revalidation globale (pas d'URL), content_type=${contentType}`
-      );
     }
 
     return NextResponse.json({ revalidated: true });

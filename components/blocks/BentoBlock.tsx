@@ -61,15 +61,17 @@ export function BentoBlock({ block }: BlockProps) {
               key={i}
               href={item.lien}
               select={item.type_de_clic}
-              className={`group relative overflow-hidden rounded-lg ${itemClasses[i] ?? ""}`}
+              className={`group relative overflow-hidden ${itemClasses[i] ?? ""}`}
             >
-              <Image
-                src={item.image_ou_video}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition-transform group-hover:scale-105"
-              />
+              {item.image_ou_video && (
+                <Image
+                  src={item.image_ou_video}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              )}
               {(item.titre_ligne_1 || item.titre_ligne_2) && (
                 <div className="absolute top-4 left-4 flex flex-col leading-none">
                   {item.titre_ligne_1 && (

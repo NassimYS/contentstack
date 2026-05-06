@@ -5,6 +5,14 @@ import { HeroBannerBlock } from "@/components/blocks/HeroBannerBlock";
 import { BanniereBlock } from "@/components/blocks/BanniereBlock";
 import { UniversBlock } from "@/components/blocks/UniversBlock";
 import { SelectionBlock } from "@/components/blocks/SelectionBlock";
+import { TradeBlock } from "@/components/blocks/TradeBlock";
+import { SelectionTradeBlock } from "@/components/blocks/SelectionTradeBlock";
+import { InspirationBlock } from "@/components/blocks/InspirationBlock";
+import { PictosBlock } from "@/components/blocks/PictosBlock";
+import { ServicesBlock } from "@/components/blocks/ServicesBlock";
+import { TexteSeoBlock } from "@/components/blocks/TexteSeoBlock";
+import { ColonnesBlock } from "@/components/blocks/ColonnesBlock";
+import { LogosBlock } from "@/components/blocks/LogosBlock";
 
 /**
  * Registre des composants blocs.
@@ -22,6 +30,14 @@ const BLOCK_COMPONENTS: Record<
   banniere: BanniereBlock,
   univers: UniversBlock,
   selection: SelectionBlock,
+  trade: TradeBlock,
+  selection_trade: SelectionTradeBlock,
+  inspiration: InspirationBlock,
+  pictos: PictosBlock,
+  services: ServicesBlock,
+  seo_hp : TexteSeoBlock,
+  colonnes: ColonnesBlock,
+  logos: LogosBlock,
 };
 
 interface PageRendererProps {
@@ -43,7 +59,6 @@ export function PageRenderer({ page }: PageRendererProps) {
         const BlockComponent = BLOCK_COMPONENTS[block.type];
 
         if (!BlockComponent) {
-          console.warn(`[PageRenderer] Bloc inconnu : "${block.type}"`);
           return (
             <div
               key={index}

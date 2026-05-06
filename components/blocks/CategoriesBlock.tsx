@@ -25,7 +25,7 @@ export function CategoriesBlock({ block }: BlockProps) {
               key={i}
               href={item.lien}
               select={item.type_de_clic}
-              className={`flex shrink-0 items-center gap-3 rounded-lg px-4 py-3 transition-shadow hover:shadow-md md:shrink`}
+              className={`flex shrink-0 items-center gap-3 rounded-lg px-4 py-3 transition-shadow hover:shadow-md md:shrink ${item.highlight ? "ring-2 ring-black" : ""}`}
               style={{ backgroundColor: couleur_de_fond }}
             >
               

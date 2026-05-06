@@ -5,16 +5,17 @@ import { BentoLink } from "@/components/blocks/BentoLink";
 
 interface BlockProps {
   block: MappedBlock;
+  hideTitle?: boolean;
 }
 
-export function SelectionBlock({ block }: BlockProps) {
+export function SelectionBlock({ block, hideTitle }: BlockProps) {
   const { titre_ligne_1_bloc, titre_ligne_2_bloc, visuel, cta } = mapSelection(block.data);
 
   return (
     <section className="w-full px-4 py-6">
       <div className="mx-auto max-w-[1350px]">
         {/* Titres du bloc au-dessus */}
-        {(titre_ligne_1_bloc || titre_ligne_2_bloc) && (
+        {!hideTitle && (titre_ligne_1_bloc || titre_ligne_2_bloc) && (
           <div className="mb-3">
             {titre_ligne_1_bloc && (
               <h2 className="text-xl font-bold text-gray-900 md:text-2xl">
@@ -42,7 +43,7 @@ export function SelectionBlock({ block }: BlockProps) {
               alt={visuel.alt}
               fill
               sizes="(max-width: 768px) 100vw, 1350px"
-              className="object-cover transition-transform group-hover:scale-105"
+              className="object-cover"
             />
           </BentoLink>
 

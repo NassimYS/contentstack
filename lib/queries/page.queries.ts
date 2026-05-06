@@ -92,6 +92,67 @@ async function resolveReferences(
 
   // Fetch toutes les entries en parallèle
   await Promise.all(fetches);
+
+  // 2nd pass : résoudre les références imbriquées dans les entries résolues
+  // (ex. selection_trade contient des refs vers selection et trade)
+  await resolveNestedReferences(rawBlocks, locale);
+}
+
+/**
+ * Parcourt les entries résolues et résout les références imbriquées
+ * (tableaux contenant des objets {uid, _content_type_uid} non résolus).
+ */
+async function resolveNestedReferences(
+  rawBlocks: CsRawBlock[],
+  locale: string
+): Promise<void> {
+  const fetches: Promise<void>[] = [];
+
+  for (const block of rawBlocks) {
+    const categoryKey = Object.keys(block).find((k) => !INTERNAL_KEYS.has(k));
+    if (!categoryKey) continue;
+
+    const categoryData = block[categoryKey] as CsRawBlockCategory;
+    const references = categoryData?.reference;
+    if (!Array.isArray(references)) continue;
+
+    for (const ref of references) {
+      const entry = ref as Record<string, unknown>;
+
+      // Parcourir chaque champ de l'entry résolue
+      for (const key of Object.keys(entry)) {
+        if (key.startsWith("_") || key === "$" || key === "uid" || key === "title" || key === "tags" || key === "locale") continue;
+
+        const value = entry[key];
+        if (!Array.isArray(value)) continue;
+
+        // Vérifier si c'est un tableau de refs non résolues
+        for (let i = 0; i < value.length; i++) {
+          const item = value[i];
+          if (typeof item !== "object" || item === null) continue;
+
+          const nestedRef = item as Record<string, unknown>;
+          const ctUid = nestedRef._content_type_uid as string | undefined;
+          const entryUid = nestedRef.uid as string | undefined;
+
+          if (ctUid && entryUid && isUnresolved(nestedRef)) {
+            const idx = i;
+            const arr = value;
+            fetches.push(
+              fetchEntry(ctUid, entryUid, locale).then((resolved) => {
+                if (resolved) {
+                  resolved._content_type_uid = ctUid;
+                  arr[idx] = resolved;
+                }
+              })
+            );
+          }
+        }
+      }
+    }
+  }
+
+  await Promise.all(fetches);
 }
 
 /** Récupère une page par son URL (dédupliqué par React.cache) */
@@ -115,8 +176,6 @@ export const getPageByUrl = cache(async (url: string): Promise<Page | null> => {
 
     // Résoudre les références non résolues (2nd pass)
     await resolveReferences(raw.modular_blocks, locale);
-
-    console.log("[getPageByUrl] Resolved modular_blocks:", JSON.stringify(raw.modular_blocks, null, 2)?.slice(0, 3000));
 
     return mapPage(raw);
   } catch (error) {

@@ -51,7 +51,6 @@ function mapBlocks(rawBlocks?: CsRawBlock[]): MappedBlock[] {
       const contentTypeUid = refData._content_type_uid;
 
       if (!contentTypeUid) {
-        console.warn(`[mapBlocks] Référence sans _content_type_uid dans "${categoryKey}"`);
         continue;
       }
 

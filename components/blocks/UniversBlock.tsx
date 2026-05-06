@@ -40,7 +40,7 @@ export function UniversBlock({ block }: BlockProps) {
                     alt={item.alt || item.titre}
                     fill
                     sizes="240px"
-                    className="object-cover transition-transform group-hover:scale-105"
+                    className="object-cover"
                   />
                 )}
 
